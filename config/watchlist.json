@@ -1,0 +1,18 @@
+{
+  "watchlists": {
+    "Main": [
+      {"name": "EURUSD", "category": "forex"},
+      {"name": "GBPUSD", "category": "forex"},
+      {"name": "USDJPY", "category": "forex"},
+      {"name": "GBPJPY", "category": "forex"},
+      {"name": "AUDUSD", "category": "forex"},
+      {"name": "USDCAD", "category": "forex"},
+      {"name": "NZDUSD", "category": "forex"},
+      {"name": "XAUUSD", "category": "metal"},
+      {"name": "XAGUSD", "category": "metal"},
+      {"name": "XCUUSD", "category": "commodity"},
+      {"name": "BTCUSD", "category": "crypto"},
+      {"name": "ETHUSD", "category": "crypto"}
+    ]
+  }
+}

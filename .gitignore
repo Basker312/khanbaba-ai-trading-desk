@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+logs/
+dist/
+web_backup*/
+*.bak
+*.bak_*
+.env
+*.db
+*.csv
+config/telegram.json

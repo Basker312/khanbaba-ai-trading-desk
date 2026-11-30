@@ -1,0 +1,38 @@
+{
+  "note": "Times are local to the reference city (tz), so daylight saving follows it. Edit freely.",
+  "rules": {
+    "forex": {
+      "tz": "America/New_York",
+      "close": "Fri 17:00",
+      "open": "Sun 17:00",
+      "break": null
+    },
+    "metal": {
+      "tz": "America/New_York",
+      "close": "Fri 17:00",
+      "open": "Sun 18:00",
+      "break": [
+        "17:00",
+        "18:00"
+      ]
+    },
+    "commodity": {
+      "tz": "America/New_York",
+      "close": "Fri 14:00",
+      "open": "Sun 20:00",
+      "break": [
+        "14:00",
+        "20:00"
+      ]
+    },
+    "crypto": {
+      "always": true
+    },
+    "index": {
+      "tz": "America/New_York",
+      "close": "Fri 17:00",
+      "open": "Sun 17:00",
+      "break": null
+    }
+  }
+}

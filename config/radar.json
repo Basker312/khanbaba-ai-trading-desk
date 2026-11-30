@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "near_s": 90,
+  "watch_s": 240,
+  "far_s": 600,
+  "closed_s": 1800
+}

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khanbaba AI Market Analyst</title>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--line:#262d36;--txt:#e6edf3;--mut:#8b949e;--green:#2ea043;--red:#f85149;--yel:#d29922;--blue:#58a6ff;--purple:#a371f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+h1{font-size:16px;margin:0}
+h1 small{color:var(--yel);font-weight:400;margin-left:8px}
+.clocks{display:flex;gap:18px;flex-wrap:wrap}
+.clock span{color:var(--mut);font-size:11px;text-transform:uppercase;display:block}
+.clock b{font-size:17px;font-variant-numeric:tabular-nums}
+main{display:grid;grid-template-columns:340px 1fr;gap:12px;padding:12px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:12px}
+.panel h2{font-size:12px;margin:0 0 8px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+h3{font-size:13px;margin:14px 0 6px;color:var(--blue)}
+table{width:100%;border-collapse:collapse}
+td,th{padding:4px 6px;text-align:left;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{color:var(--mut);font-weight:500;font-size:12px}
+tr[data-sym]{cursor:pointer}
+tr[data-sym]:hover{background:#1c2330}
+tr.sel{background:#1f2937}
+.pos{color:var(--green)}.neg{color:var(--red)}.mut{color:var(--mut)}.warn{color:var(--yel)}
+.sessions{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.scard{border:1px solid var(--line);border-radius:6px;padding:8px;font-size:13px}
+.scard.on{border-color:var(--green);background:#12261a}
+.scard b{display:block}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:1px solid var(--line);border-radius:12px;padding:1px 9px;font-size:12px}
+.banner{border-radius:8px;padding:12px 14px;margin-bottom:8px}
+.banner .big{font-size:20px;font-weight:700}
+.banner.buy{background:#12361d;border:1px solid var(--green)}
+.banner.sell{background:#3a1618;border:1px solid var(--red)}
+.banner.wait{background:#3a2f12;border:1px solid var(--yel)}
+.banner.no{background:#1c2128;border:1px solid var(--line)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px solid var(--line)}
+.kv span:first-child{color:var(--mut);white-space:nowrap}
+.kv span:last-child{text-align:right}
+.bar{height:6px;background:#222a33;border-radius:3px;overflow:hidden;margin:2px 0 6px}
+.bar i{display:block;height:100%;background:var(--blue)}
+input,select,button{background:#0d1117;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit}
+button{cursor:pointer;background:#21262d}
+button:hover{background:#2b323b}
+.form{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.form input{width:110px}
+.x{color:var(--mut);cursor:pointer;padding:0 4px}
+.x:hover{color:var(--red)}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+#tfbtns button.on{background:#1f6feb;border-color:#1f6feb}
+</style></head><body>
+<header>
+  <h1>KHANBABA AI MARKET ANALYST <small>ANALYSIS ONLY &middot; DEMO &middot; NO TRADING</small></h1>
+  <div class="clocks" id="clocks"></div>
+</header>
+<div id="livebar" style="position:sticky;top:0;z-index:30;background:#0d1117;border-bottom:1px solid var(--line);padding:8px 16px">
+  <div class="lbrow">
+    <span class="mut">Symbol</span>
+    <input id="symfilter" placeholder="filter: XAU, EUR, BTC ...">
+    <select id="symsel"></select>
+    <button id="lb_analyze">Analyze</button>
+    <button id="lb_add">Add to watchlist</button>
+    <span id="lb_msg" class="mut"></span>
+  </div>
+  <div class="lbrow" id="lbprice">
+    <b id="lb_sym">-</b>
+    <span class="mut">Bid</span> <b id="lb_bid">-</b>
+    <span class="mut">Ask</span> <b id="lb_ask">-</b>
+    <span class="mut">Spread</span> <b id="lb_spr">-</b>
+    <b id="lb_chg" class="mut">-</b>
+    <span id="lb_dot" class="lbtag mut">waiting...</span>
+  </div>
+</div>
+<main>
+  <div>
+    <div class="panel">
+      <h2>Market Watch</h2>
+      <table><thead><tr><th>Symbol</th><th>Price</th><th>Chg</th><th>Tick</th><th></th></tr></thead>
+      <tbody id="wl"><tr><td colspan="5" class="mut">Loading...</td></tr></tbody></table>
+      <div class="form">
+        <input id="newsym" placeholder="Symbol e.g. US30" onkeydown="if(event.key==='Enter')addSym()">
+        <select id="newcat"><option value="auto">auto</option><option>forex</option><option>metal</option><option>commodity</option><option>crypto</option><option>index</option></select>
+        <button onclick="addSym()">Add</button>
+        <button onclick="analyze($('newsym').value)">Analyze</button>
+      </div>
+      <div id="addmsg" class="neg" style="font-size:12px;margin-top:4px"></div>
+    </div>
+  </div>
+  <div>
+    <div class="panel"><h2>Sessions</h2><div class="sessions" id="sessions"></div><div id="fx" class="note"></div></div>
+    <div class="panel"><h2>Chart <span id="charttitle" class="mut"></span></h2>
+      <div class="row" id="tfbtns"></div>
+      <div id="chartbox" style="height:420px"></div>
+      <div id="chartmsg" class="note">Click a symbol in Market Watch to see its chart.</div>
+      <div class="note">Purple = previous day/week high and low (liquidity). Orange/blue = H4 swing high/low. Yellow = fair value gap. White = reference entry. Red = stop. Green = targets. EMA lines: blue 20, yellow 50, white 200. Levels appear after the analysis finishes. Times are in your computer's local time.</div>
+    </div>
+    <div class="panel"><h2>Analysis</h2><div id="analysis" class="mut">Click a symbol in Market Watch to analyze it.</div></div>
+    <div class="panel"><h2>Trade Ticket (what to enter in MT5)</h2><div id="ticketbody" class="mut">Analyze a symbol to see its ticket.</div></div>
+    <div class="panel" id="journalpanel"><h2>Trade Journal</h2>
+      <div id="jstats"></div>
+      <h3>Log a trade</h3>
+      <div id="jform"></div>
+      <div id="jtable"></div>
+      <div class="note">Logging is for your own records. Nothing here places an order. Keep demo, paper, and simulated results separate, and log losses honestly: this is the evidence that shows whether you have an edge.</div>
+    </div>
+    <div class="panel"><h2>Market Scanner</h2>
+      <button id="scanbtn" onclick="scanStart()">Scan watchlist</button>
+      <span id="scanmsg" class="mut" style="margin-left:8px"></span>
+      <div id="scan" style="margin-top:8px"></div>
+      <div class="note">"No trade" is an acceptable and important result. News is not verified. Scores are checklist results, not probabilities.</div>
+    </div>
+  </div>
+</main>
+<script>
+const H = {"X-Khanbaba": "1", "Content-Type": "application/json"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (v, d) => (v == null ? "-" : Number(v).toFixed(d));
+const kv = (a, b) => `<div class="kv"><span>${a}</span><span>${b}</span></div>`;
+let selected = null, SESS = null;
+
+const TZS = [["Pakistan","Asia/Karachi"],["UTC","UTC"],["London","Europe/London"],["New York","America/New_York"],["Tokyo","Asia/Tokyo"]];
+function fmtPKT(iso){ return new Date(iso).toLocaleString("en-GB",{timeZone:"Asia/Karachi",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}); }
+function dur(ms){ const m=Math.max(0,Math.floor(ms/60000)); const d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60; return (d?d+"d ":"")+((h||d)?h+"h ":"")+mi+"m"; }
+
+function tickClocks(){
+  const now = new Date();
+  $("clocks").innerHTML = TZS.map(([n,tz]) => {
+    const t = now.toLocaleTimeString("en-GB",{timeZone:tz,hour12:false});
+    const dd = now.toLocaleDateString("en-GB",{timeZone:tz,weekday:"short",day:"2-digit",month:"short"});
+    return `<div class="clock"><span>${n} &middot; ${dd}</span><b>${t}</b></div>`;
+  }).join("");
+  renderSessions();
+}
+
+function sessCard(name, s){
+  if(!s) return "";
+  const t = s.active ? s.end : s.start;
+  const when = t ? fmtPKT(t) : "-";
+  const left = t ? dur(new Date(t) - Date.now()) : "-";
+  return `<div class="scard ${s.active?"on":""}"><b>${name}</b><div class="${s.active?"pos":"mut"}">${s.active?"OPEN":"CLOSED"}</div><div class="mut">${s.active?"closes":"opens"} ${when} PKT</div><div class="mut">in ${left}</div></div>`;
+}
+function renderSessions(){
+  if(!SESS) return;
+  const s = SESS.sessions;
+  $("sessions").innerHTML = ["Asian","London","New York","Overlap"].map(n => sessCard(n==="Overlap"?"London/NY overlap":n, s[n])).join("");
+  const fx = SESS.forex;
+  $("fx").innerHTML = "Forex week: " + esc(fx.text) + (!fx.open && fx.reopen ? " &middot; reopens " + fmtPKT(fx.reopen) + " PKT" : "");
+}
+async function loadSessions(){
+  try{ const r = await fetch("/api/sessions"); SESS = await r.json(); renderSessions(); }catch(e){}
+}
+
+let wlBusy = false;
+async function loadWatchlist(){
+  if(wlBusy) return; wlBusy = true;
+  try{
+    const res = await fetch("/api/watchlist"); const j = await res.json();
+    if(!res.ok) throw new Error(j.error || "error");
+    $("wl").innerHTML = j.rows.map(r => {
+      const ch = r.change_pct;
+      const chtxt = ch == null ? "-" : (ch >= 0 ? "+" : "") + ch.toFixed(2) + "%";
+      const age = r.tick_time ? Math.max(0, Math.round((Date.now() - new Date(r.tick_time)) / 60000)) + "m" : "-";
+      return `<tr data-sym="${esc(r.symbol)}" class="${r.symbol===selected?"sel":""}"><td><b>${esc(r.symbol)}</b><div class="mut" style="font-size:11px">${esc(r.category)}</div></td><td>${fmt(r.bid, r.digits)}</td><td class="${ch==null?"mut":ch>=0?"pos":"neg"}">${chtxt}</td><td class="mut">${age}</td><td><span class="x" data-rm="${esc(r.symbol)}" title="Remove">&times;</span></td></tr>`;
+    }).join("");
+  }catch(e){ $("wl").innerHTML = `<tr><td colspan="5" class="neg">${esc(e.message)}</td></tr>`; }
+  wlBusy = false;
+}
+$("wl").addEventListener("click", async e => {
+  const rm = e.target.closest("[data-rm]");
+  if(rm){
+    if(confirm("Remove " + rm.dataset.rm + " from the watchlist?")){
+      await fetch("/api/watchlist/remove",{method:"POST",headers:H,body:JSON.stringify({name:rm.dataset.rm})});
+      loadWatchlist();
+    }
+    return;
+  }
+  const tr = e.target.closest("tr[data-sym]");
+  if(tr) analyze(tr.dataset.sym);
+});
+
+async function addSym(){
+  const name = $("newsym").value.trim().toUpperCase(); if(!name) return;
+  const category = $("newcat").value;
+  const res = await fetch("/api/watchlist/add",{method:"POST",headers:H,body:JSON.stringify({name,category})});
+  const r = await res.json();
+  if(!res.ok){ $("addmsg").textContent = r.error || "failed"; return; }
+  $("addmsg").textContent = ""; $("newsym").value = ""; loadWatchlist();
+}
+
+async function analyze(sym){
+  sym = (sym || "").trim().toUpperCase(); if(!sym) return;
+  selected = sym;
+  document.querySelectorAll("#wl tr").forEach(t => t.classList.toggle("sel", t.dataset.sym === sym));
+  $("analysis").innerHTML = `<div class="mut">Analyzing ${esc(sym)} ... this can take 10-30 seconds.</div>`;
+  try{
+    const res = await fetch("/api/analyze/" + encodeURIComponent(sym));
+    const r = await res.json();
+    if(!res.ok) throw new Error(r.error || "error");
+    renderAnalysis(r);
+  }catch(e){ $("analysis").innerHTML = `<div class="neg">Could not analyze ${esc(sym)}: ${esc(e.message)}</div>`; }
+}
+
+function renderAnalysis(r){
+  const d = r.digits, f = v => fmt(v, d), dec = r.decision;
+  const cls = dec.includes("BUY") ? "buy" : dec.includes("SELL") ? "sell" : dec === "NO TRADE" ? "no" : "wait";
+  const st = r.struct;
+  const chips = ["W1","D1","H4","H1","M15","M5"].map(tf => {
+    const b = st[tf].bias, c = b.startsWith("Bull") ? "pos" : b.startsWith("Bear") ? "neg" : "mut";
+    return `<span class="chip"><span class="mut">${tf}</span> <span class="${c}">${esc(b)}</span></span>`;
+  }).join("");
+  let h = `<div class="banner ${cls}"><div class="big">${esc(dec)}</div><div>${esc(r.symbol)} &middot; price ${f(r.price)} &middot; score ${r.score == null ? "-" : r.score + " / 100"} &middot; grade ${esc(r.grade)}</div></div>`;
+  h += `<div class="row">${chips}</div>`;
+  h += kv("Sessions open", esc(r.active_sessions.join(", ") || "none") + (r.overlap ? " (overlap)" : ""));
+  h += kv("Market", esc(r.market_text));
+  h += kv("H1 structure", esc(st.H1.pattern) + " &middot; " + esc(st.H1.event));
+  h += kv("RSI (H1)", r.rsi_h1.toFixed(0));
+  h += `<h3>Key levels</h3>`;
+  if(r.prev.day) h += kv("Previous day", `high ${f(r.prev.day.high)} &middot; low ${f(r.prev.day.low)}`);
+  if(r.prev.week) h += kv("Previous week", `high ${f(r.prev.week.high)} &middot; low ${f(r.prev.week.low)}`);
+  h += kv("H4 swings", `high ${f(st.H4.last_high)} &middot; low ${f(st.H4.last_low)}`);
+
+  const p = r.plan;
+  h += `<h3>Trade plan</h3>`;
+  if(!p){ h += `<div class="mut">No plan: direction is unclear.</div>`; }
+  else{
+    const risk = Math.abs(p.entry - p.stop);
+    h += kv("Direction", `<b class="${p.direction==="BUY"?"pos":"neg"}">${esc(p.direction)}</b>`);
+    if(p.zone) h += kv("Entry zone", `${f(p.zone.bottom)} to ${f(p.zone.top)} (${esc(p.zone.tf)} FVG) &middot; ${p.in_zone ? "price inside" : "price NOT there yet"}`);
+    h += kv("Entry (reference)", f(p.entry));
+    h += kv("Stop loss", `<span class="neg">${f(p.stop)}</span>`);
+    p.targets.forEach((t, i) => {
+      const R = (Math.abs(t[1] - p.entry) / risk).toFixed(2);
+      const pr = p.profits && p.profits[i] != null ? ` &middot; ~$${p.profits[i].toFixed(2)}` : "";
+      h += kv("TP" + (i + 1), `<span class="pos">${f(t[1])}</span> <span class="mut">${esc(t[0])} &middot; ${R}R${pr}</span>`);
+    });
+    h += kv("Risk-to-reward", `${p.rr.toFixed(2)}R (to farthest real target)`);
+    const s = p.size;
+    if(!s) h += kv("Position size", "could not calculate");
+    else if(s.ok) h += kv("Position size", `${s.lots} lots &middot; risk $${s.risk_amount.toFixed(2)} (${p.risk_percent}% of ${p.balance.toFixed(0)} USD)`);
+    else h += kv("Position size", `<span class="warn">Budget $${s.risk_amount.toFixed(2)} is too small: minimum lot ${s.min_lot} would risk $${s.risk_at_min_lot.toFixed(2)}. Not sized up.</span>`);
+  }
+
+  if(r.components && r.components.length){
+    h += `<h3>Setup score breakdown</h3>`;
+    r.components.forEach(c => {
+      h += `<div style="display:flex;justify-content:space-between"><span>${esc(c.label)}</span><span>${c.points} / ${c.max}</span></div><div class="bar"><i style="width:${c.max ? c.points / c.max * 100 : 0}%"></i></div><div class="mut" style="font-size:12px;margin:-4px 0 6px">${esc(c.note)}</div>`;
+    });
+  }
+  if(r.blockers && r.blockers.length) h += `<h3>Blockers</h3>` + r.blockers.map(b => `<div class="warn">- ${esc(b)}</div>`).join("");
+  h += `<h3>News risk</h3><div class="warn">${esc(r.news)}</div>`;
+  if(r.invalid) h += `<h3>Invalidation</h3><div>This idea is invalid on ${esc(r.invalid)}.</div>`;
+  h += `<div class="note">A score is a checklist result, NOT a probability. This strategy has not been backtested. Analysis only: you decide, and place any trade yourself.</div>`;
+  $("analysis").innerHTML = h;
+}
+
+function renderScan(s){
+  $("scanbtn").disabled = s.running;
+  $("scanmsg").textContent = s.running ? `Scanning ${s.done} / ${s.total} ...` : (s.time ? "Last scan: " + new Date(s.time).toLocaleTimeString() : "");
+  if(!s.rows || !s.rows.length){ if(!s.running) $("scan").innerHTML = ""; return; }
+  $("scan").innerHTML = `<table><thead><tr><th>#</th><th>Symbol</th><th>Dir</th><th>Score</th><th>Grade</th><th>Decision</th><th>Why</th></tr></thead><tbody>` +
+    s.rows.map((r, i) => `<tr data-sym="${esc(r.symbol)}"><td>${i+1}</td><td><b>${esc(r.symbol)}</b></td><td class="${r.direction==="BUY"?"pos":r.direction==="SELL"?"neg":"mut"}">${esc(r.direction || "-")}</td><td>${r.score == null ? "-" : r.score}</td><td>${esc(r.grade)}</td><td>${esc(r.decision)}</td><td class="mut">${esc(r.why)}</td></tr>`).join("") + `</tbody></table>`;
+}
+$("scan").addEventListener("click", e => { const tr = e.target.closest("tr[data-sym]"); if(tr) analyze(tr.dataset.sym); });
+async function scanStart(){
+  await fetch("/api/scan/start",{method:"POST",headers:H});
+  pollScan();
+}
+async function pollScan(){
+  try{
+    const res = await fetch("/api/scan"); const s = await res.json();
+    renderScan(s);
+    if(s.running) setTimeout(pollScan, 2000);
+  }catch(e){}
+}
+
+tickClocks(); setInterval(tickClocks, 1000);
+loadSessions(); setInterval(loadSessions, 60000);
+loadWatchlist(); setInterval(loadWatchlist, 20000);
+pollScan();
+</script>
+<script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+<script src="/chart.js"></script>
+<script src="/journal.js"></script>
+<script src="/ticket.js"></script>
+<script src="/live.js"></script>
+<script src="/simple.js"></script>
+<script src="/theme.js"></script>
+<script src="/trend.js"></script>
+<script src="/alerts.js"></script>
+<script src="/easy.js"></script>
+<script src="/fix1.js"></script>
+<script src="/radar.js"></script>
+<script src="/fix2.js"></script>
+<script src="/fund.js"></script>
+</body></html>

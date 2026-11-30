@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KHANBABA AI Trading Desk</title>
+<link rel="stylesheet" href="/deskfiles/desk.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand"><div class="logo">K</div><div class="bt"><b>KHANBABA AI TRADING DESK</b><span>Market Analyst &amp; Trade Assistant</span></div></div>
+  <nav id="nav"><button data-nav="technical" class="on">Overview</button><button data-nav="fund">Fundamentals</button><button data-nav="scanner">Scanner</button><a class="navlink" href="/classic">Classic view</a></nav>
+  <div id="chips"><span class="chip" id="chip_mt5">MT5: checking...</span><span class="chip" id="chip_data">Data: waiting...</span><span class="chip" id="chip_assist">Assistant: soon</span></div>
+  <div id="clocks"></div>
+</header>
+<section id="selbar">
+  <input id="symfilter" placeholder="Search symbol (XAU, EUR, BTC...)" autocomplete="off">
+  <select id="symsel"></select>
+  <div id="tfs" class="seg"></div>
+  <button id="btn_analyze" class="primary">Analyze</button>
+  <label class="tog"><input type="checkbox" id="auto"> Auto-scan</label>
+  <button id="btn_add">+ Add to watchlist</button>
+  <span id="selmsg" class="mut"></span>
+</section>
+<div id="readybar" hidden></div>
+<main id="grid">
+  <aside id="left">
+    <section class="card" id="wlcard"><h2>Market watchlist</h2><div id="cats" class="seg"></div><div class="scroll"><table id="wl"><thead><tr><th>Symbol</th><th class="r">Price</th><th class="r">Chg %</th><th class="r">Spread</th><th>Signal</th><th></th></tr></thead><tbody id="wlbody"></tbody></table></div></section>
+    <section class="card" id="tlcard"><h2>Session timeline <span class="mut">(Pakistan time)</span></h2><div id="tl"></div></section>
+    <section class="card" id="calcard"><h2>Economic calendar <span class="mut">(next 3)</span></h2><div id="calbody"></div></section>
+  </aside>
+  <section id="center">
+    <div class="card" id="strip"><div id="sinfo"></div><div id="decision"></div></div>
+    <div class="card" id="chartcard">
+      <div id="ovbar"></div>
+      <div id="cwrap"><div id="cbox"><div id="clegend"></div></div><div id="rwrap"><div id="rbox"></div></div></div>
+      <div id="chartmsg" class="mut sm"></div>
+    </div>
+    <div class="card" id="lower"><button id="btn_low" title="Make this panel taller or shorter">&#8597;</button><div id="tabs" class="seg"></div><div id="tabbody" class="scroll"></div></div>
+  </section>
+  <aside id="right">
+    <section class="card scroll" id="fcard"></section>
+    <section class="card scroll" id="plan"></section>
+    <section class="card" id="assist"></section>
+  </aside>
+</main>
+<script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+<script src="/deskfiles/desk_core.js"></script>
+<script src="/deskfiles/desk_chart.js"></script>
+<script src="/deskfiles/desk_ui.js"></script>
+<script src="/deskfiles/desk_zones.js"></script>
+<script src="/deskfiles/desk_tabs.js"></script>
+<script src="/deskfiles/desk_assist.js"></script>
+</body>
+</html>

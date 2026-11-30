@@ -1,0 +1,113 @@
+{
+  "note": "Feed registry. Add or remove sources freely. Only https addresses are accepted. trust is shown on screen. Set enabled to false to switch one off.",
+  "user_agent": "KHANBABA-AI-Market-Analyst/1.0 (personal research tool; read-only)",
+  "sources": [
+    {
+      "id": "fed_monetary",
+      "name": "Federal Reserve: monetary policy press releases",
+      "kind": "rss",
+      "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "currencies": [
+        "USD"
+      ],
+      "trust": "official",
+      "refresh_min": 15,
+      "max_items": 10
+    },
+    {
+      "id": "fed_speeches",
+      "name": "Federal Reserve: speeches and testimony",
+      "kind": "rss",
+      "url": "https://www.federalreserve.gov/feeds/speeches_and_testimony.xml",
+      "currencies": [
+        "USD"
+      ],
+      "trust": "official",
+      "refresh_min": 30,
+      "max_items": 10
+    },
+    {
+      "id": "ecb_press",
+      "name": "ECB: press releases, speeches, interviews",
+      "kind": "rss",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
+      "currencies": [
+        "EUR"
+      ],
+      "trust": "official",
+      "refresh_min": 15,
+      "max_items": 10
+    },
+    {
+      "id": "ecb_stats",
+      "name": "ECB: statistical press releases",
+      "kind": "rss",
+      "url": "https://www.ecb.europa.eu/rss/statpress.html",
+      "currencies": [
+        "EUR"
+      ],
+      "trust": "official",
+      "refresh_min": 60,
+      "max_items": 8
+    },
+    {
+      "id": "boe_news",
+      "name": "Bank of England: news",
+      "kind": "rss",
+      "url": "https://www.bankofengland.co.uk/rss/news",
+      "currencies": [
+        "GBP"
+      ],
+      "trust": "official",
+      "refresh_min": 15,
+      "max_items": 10
+    },
+    {
+      "id": "boe_speeches",
+      "name": "Bank of England: speeches",
+      "kind": "rss",
+      "url": "https://www.bankofengland.co.uk/rss/speeches",
+      "currencies": [
+        "GBP"
+      ],
+      "trust": "official",
+      "refresh_min": 60,
+      "max_items": 8
+    },
+    {
+      "id": "bls_latest",
+      "name": "US Bureau of Labor Statistics: latest numbers",
+      "kind": "rss",
+      "url": "https://www.bls.gov/feed/bls_latest.rss",
+      "currencies": [
+        "USD"
+      ],
+      "trust": "official",
+      "refresh_min": 30,
+      "max_items": 10,
+      "summary_chars": 800
+    },
+    {
+      "id": "bls_calendar",
+      "name": "US BLS: official release calendar",
+      "kind": "ics",
+      "url": "https://www.bls.gov/schedule/news_release/bls.ics",
+      "currencies": [
+        "USD"
+      ],
+      "trust": "official",
+      "refresh_min": 360,
+      "default_tz": "America/New_York",
+      "enabled": false,
+      "note": "Switched off: the server answered HTTP 403 to automated requests. Not worked around on purpose."
+    },
+    {
+      "id": "ff_week",
+      "name": "Weekly economic calendar (unofficial public feed)",
+      "kind": "json_calendar",
+      "url": "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
+      "trust": "unofficial",
+      "refresh_min": 60
+    }
+  ]
+}

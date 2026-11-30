@@ -1,0 +1,69 @@
+{
+  "note": "What drives each market. A driver counts as covered only when one of its listed sources was read successfully. An empty source list means NOT VERIFIED: no feed is connected for it.",
+  "profiles": {
+    "XAUUSD": {"currencies": ["USD"], "drivers": [
+      {"name": "US dollar and Federal Reserve decisions", "sources": ["fed_monetary", "fed_speeches"]},
+      {"name": "US inflation and jobs data (CPI, payrolls)", "sources": ["bls_calendar", "bls_latest", "ff_week"]},
+      {"name": "Treasury yields", "sources": []},
+      {"name": "Geopolitical events", "sources": []},
+      {"name": "Central bank gold purchases", "sources": []}]},
+    "XAGUSD": {"currencies": ["USD"], "drivers": [
+      {"name": "US dollar and Federal Reserve decisions", "sources": ["fed_monetary", "fed_speeches"]},
+      {"name": "US inflation and jobs data (CPI, payrolls)", "sources": ["bls_calendar", "bls_latest", "ff_week"]},
+      {"name": "Gold price relationship", "sources": []},
+      {"name": "Industrial demand and supply", "sources": []}]},
+    "XCUUSD": {"currencies": ["USD", "CNY"], "drivers": [
+      {"name": "China manufacturing and economic data", "sources": ["ff_week"]},
+      {"name": "US dollar and Federal Reserve decisions", "sources": ["fed_monetary", "fed_speeches"]},
+      {"name": "Inventories", "sources": []},
+      {"name": "Industrial demand and supply disruptions", "sources": []}]},
+    "EURUSD": {"currencies": ["EUR", "USD"], "drivers": [
+      {"name": "ECB decisions and statements", "sources": ["ecb_press"]},
+      {"name": "Eurozone data (inflation, jobs, growth)", "sources": ["ecb_stats", "ff_week"]},
+      {"name": "Federal Reserve decisions", "sources": ["fed_monetary", "fed_speeches"]},
+      {"name": "US inflation and jobs data", "sources": ["bls_calendar", "bls_latest", "ff_week"]}]},
+    "GBPUSD": {"currencies": ["GBP", "USD"], "drivers": [
+      {"name": "Bank of England decisions and statements", "sources": ["boe_news", "boe_speeches"]},
+      {"name": "UK data (inflation, jobs, growth)", "sources": ["ff_week"]},
+      {"name": "Federal Reserve decisions", "sources": ["fed_monetary", "fed_speeches"]},
+      {"name": "US inflation and jobs data", "sources": ["bls_calendar", "bls_latest", "ff_week"]}]},
+    "USDJPY": {"currencies": ["USD", "JPY"], "drivers": [
+      {"name": "Federal Reserve decisions", "sources": ["fed_monetary", "fed_speeches"]},
+      {"name": "US inflation and jobs data", "sources": ["bls_calendar", "bls_latest", "ff_week"]},
+      {"name": "Bank of Japan decisions", "sources": []},
+      {"name": "Japan data", "sources": ["ff_week"]}]},
+    "GBPJPY": {"currencies": ["GBP", "JPY"], "drivers": [
+      {"name": "Bank of England decisions and statements", "sources": ["boe_news", "boe_speeches"]},
+      {"name": "UK data", "sources": ["ff_week"]},
+      {"name": "Bank of Japan decisions", "sources": []},
+      {"name": "Japan data", "sources": ["ff_week"]}]},
+    "AUDUSD": {"currencies": ["AUD", "USD"], "drivers": [
+      {"name": "Reserve Bank of Australia decisions", "sources": []},
+      {"name": "Australia data", "sources": ["ff_week"]},
+      {"name": "Federal Reserve decisions", "sources": ["fed_monetary", "fed_speeches"]},
+      {"name": "US inflation and jobs data", "sources": ["bls_calendar", "bls_latest", "ff_week"]}]},
+    "USDCAD": {"currencies": ["USD", "CAD"], "drivers": [
+      {"name": "Federal Reserve decisions", "sources": ["fed_monetary", "fed_speeches"]},
+      {"name": "US inflation and jobs data", "sources": ["bls_calendar", "bls_latest", "ff_week"]},
+      {"name": "Bank of Canada decisions", "sources": []},
+      {"name": "Canada data", "sources": ["ff_week"]},
+      {"name": "Oil prices", "sources": []}]},
+    "NZDUSD": {"currencies": ["NZD", "USD"], "drivers": [
+      {"name": "Reserve Bank of New Zealand decisions", "sources": []},
+      {"name": "New Zealand data", "sources": ["ff_week"]},
+      {"name": "Federal Reserve decisions", "sources": ["fed_monetary", "fed_speeches"]},
+      {"name": "US inflation and jobs data", "sources": ["bls_calendar", "bls_latest", "ff_week"]}]},
+    "BTCUSD": {"currencies": ["USD"], "drivers": [
+      {"name": "US dollar liquidity and Federal Reserve decisions", "sources": ["fed_monetary", "fed_speeches"]},
+      {"name": "US macro data", "sources": ["bls_calendar", "bls_latest", "ff_week"]},
+      {"name": "ETF and institutional flows", "sources": []},
+      {"name": "Regulation", "sources": []},
+      {"name": "Derivatives (funding, open interest)", "sources": []}]},
+    "ETHUSD": {"currencies": ["USD"], "drivers": [
+      {"name": "US dollar liquidity and Federal Reserve decisions", "sources": ["fed_monetary", "fed_speeches"]},
+      {"name": "US macro data", "sources": ["bls_calendar", "bls_latest", "ff_week"]},
+      {"name": "Network activity and staking", "sources": []},
+      {"name": "ETF flows", "sources": []},
+      {"name": "Derivatives (funding, open interest)", "sources": []}]}
+  }
+}
